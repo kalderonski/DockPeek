@@ -202,7 +202,9 @@ final class PreviewPanel: NSPanel {
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: true)
         isFloatingPanel = true          // resets the level, so set the level afterwards
-        level = .popUpMenu
+        // Below .popUpMenu (where NSMenu lives) so right-click menus stay on top of the panel.
+        // Still above PeekOverlay (level 19).
+        level = .statusBar
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true
